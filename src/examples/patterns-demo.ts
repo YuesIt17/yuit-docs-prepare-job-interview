@@ -8,7 +8,7 @@ import {
   TransactionBuilder,
   PaymentProviderFactory,
   PaymentProviderRegistry,
-} from "../creational";
+} from "../oop/patterns/creational";
 import {
   CreditCardStrategy,
   BankTransferStrategy,
@@ -17,14 +17,14 @@ import {
   EmailNotifier,
   FraudDetector,
   TransactionStateMachine,
-} from "../behavioral";
+} from "../oop/patterns/behavioral";
 import {
   FeeDecorator,
   TaxDecorator,
   DiscountDecorator,
   PaymentProcessingFacade,
   FraudCheckDecorator,
-} from "../structural";
+} from "../oop/patterns/structural";
 import {
   PaymentValidator,
   PaymentProviderManager,
@@ -33,8 +33,8 @@ import {
   StripeGateway,
   PayPalGateway,
   SquareGateway,
-} from "../solid";
-import { PaymentMethodType, Currency, Provider, TransactionStatus } from "../models";
+} from "../solid/solid";
+import { PaymentMethodType, Currency, Provider, TransactionStatus } from "../oop/models";
 
 export class PatternDemonstrations {
   // ============ CREATIONAL PATTERNS ============

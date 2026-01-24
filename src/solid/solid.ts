@@ -13,14 +13,18 @@ import {
   ITransaction,
   TransactionStatus,
   IPaymentMethod,
-} from "./models";
-import { IPaymentStrategy } from "./behavioral";
-import { PaymentMethodType } from "./models";
+} from "../oop/models";
+import { IPaymentStrategy } from "../oop/patterns/behavioral";
+import { PaymentMethodType } from "../oop/models";
 
 // ============ SINGLE RESPONSIBILITY PRINCIPLE ============
 // Each class has one reason to change
 
-// Validator - Only responsible for validation logic
+/**
+ * Payment Validator - Single Responsibility: Validation
+ * Only responsible for validating payment data
+ * @class PaymentValidator
+ */
 export class PaymentValidator {
   validateAmount(amount: number): boolean {
     return amount > 0 && amount < 1000000;
@@ -36,7 +40,11 @@ export class PaymentValidator {
   }
 }
 
-// Logger - Only responsible for logging
+/**
+ * Transaction Logger - Single Responsibility: Logging
+ * Only responsible for logging transactions
+ * @class TransactionLogger
+ */
 export class TransactionLogger {
   private logs: string[] = [];
 
@@ -56,7 +64,11 @@ export class TransactionLogger {
   }
 }
 
-// Provider Manager - Only responsible for managing providers
+/**
+ * Payment Provider Manager - Single Responsibility: Provider Management
+ * Only responsible for managing payment providers
+ * @class PaymentProviderManager
+ */
 export class PaymentProviderManager {
   private providers: Map<string, any> = new Map();
 
@@ -76,11 +88,20 @@ export class PaymentProviderManager {
 // ============ OPEN/CLOSED PRINCIPLE ============
 // Open for extension, closed for modification
 
+/**
+ * Enhanced Payment Processor Interface
+ * @interface IPaymentProcessor2
+ */
 export interface IPaymentProcessor2 {
   process(transaction: ITransaction): Promise<IProcessingResult>;
 }
 
-// Core processor - closed for modification, extended via decorators
+/**
+ * Base Payment Processor
+ * Closed for modification, extended via composition
+ * @class BasePaymentProcessor
+ * @implements {IPaymentProcessor2}
+ */
 export class BasePaymentProcessor implements IPaymentProcessor2 {
   constructor(private strategy: IPaymentStrategy) {}
 
@@ -89,7 +110,12 @@ export class BasePaymentProcessor implements IPaymentProcessor2 {
   }
 }
 
-// Extension: New processors can be created without modifying existing code
+/**
+ * Enhanced Payment Processor
+ * Extension without modifying base - follows Open/Closed principle
+ * @class EnhancedPaymentProcessor
+ * @implements {IPaymentProcessor2}
+ */
 export class EnhancedPaymentProcessor implements IPaymentProcessor2 {
   constructor(
     private baseProcessor: BasePaymentProcessor,
@@ -114,10 +140,20 @@ export class EnhancedPaymentProcessor implements IPaymentProcessor2 {
 // ============ LISKOV SUBSTITUTION PRINCIPLE ============
 // Subtypes are substitutable for base types
 
+/**
+ * Payment Gateway Interface
+ * Contract for all payment gateways
+ * @interface IPaymentGateway
+ */
 export interface IPaymentGateway {
   processPayment(transaction: ITransaction): Promise<IProcessingResult>;
 }
 
+/**
+ * Stripe Gateway Implementation
+ * @class StripeGateway
+ * @implements {IPaymentGateway}
+ */
 export class StripeGateway implements IPaymentGateway {
   async processPayment(transaction: ITransaction): Promise<IProcessingResult> {
     return {
@@ -129,6 +165,11 @@ export class StripeGateway implements IPaymentGateway {
   }
 }
 
+/**
+ * PayPal Gateway Implementation
+ * @class PayPalGateway
+ * @implements {IPaymentGateway}
+ */
 export class PayPalGateway implements IPaymentGateway {
   async processPayment(transaction: ITransaction): Promise<IProcessingResult> {
     return {
@@ -140,6 +181,11 @@ export class PayPalGateway implements IPaymentGateway {
   }
 }
 
+/**
+ * Square Gateway Implementation
+ * @class SquareGateway
+ * @implements {IPaymentGateway}
+ */
 export class SquareGateway implements IPaymentGateway {
   async processPayment(transaction: ITransaction): Promise<IProcessingResult> {
     return {
@@ -151,7 +197,12 @@ export class SquareGateway implements IPaymentGateway {
   }
 }
 
-// Client code - can use any gateway without knowing specifics
+/**
+ * Payment Processor
+ * Client code - can use any gateway without knowing specifics
+ * Demonstrates Liskov Substitution Principle
+ * @class PaymentProcessor
+ */
 export class PaymentProcessor {
   constructor(private gateway: IPaymentGateway) {}
 
@@ -163,36 +214,68 @@ export class PaymentProcessor {
 // ============ INTERFACE SEGREGATION PRINCIPLE ============
 // Focused, client-specific interfaces
 
-// Instead of one big interface, multiple focused ones
+/**
+ * Validation interface - only validation contract
+ * @interface ICanValidate
+ */
 export interface ICanValidate {
   validate(): boolean;
 }
 
+/**
+ * Processing interface - only processing contract
+ * @interface ICanProcess
+ */
 export interface ICanProcess {
   process(): Promise<any>;
 }
 
+/**
+ * Logging interface - only logging contract
+ * @interface ICanLog
+ */
 export interface ICanLog {
   log(message: string): void;
 }
 
+/**
+ * Notification interface - only notification contract
+ * @interface ICanNotify
+ */
 export interface ICanNotify {
   notify(message: string): void;
 }
 
-// Classes implement only what they need
+/**
+ * Simple Validator
+ * Implements only validation interface
+ * @class SimpleValidator
+ * @implements {ICanValidate}
+ */
 export class SimpleValidator implements ICanValidate {
   validate(): boolean {
     return true;
   }
 }
 
+/**
+ * Payment Log
+ * Implements only logging interface
+ * @class PaymentLog
+ * @implements {ICanLog}
+ */
 export class PaymentLog implements ICanLog {
   log(message: string): void {
     console.log(`[LOG] ${message}`);
   }
 }
 
+/**
+ * Email Notification
+ * Implements only notification interface
+ * @class EmailNotification
+ * @implements {ICanNotify}
+ */
 export class EmailNotification implements ICanNotify {
   notify(message: string): void {
     console.log(`[EMAIL] ${message}`);
@@ -202,12 +285,11 @@ export class EmailNotification implements ICanNotify {
 // ============ DEPENDENCY INVERSION PRINCIPLE ============
 // Depend on abstractions, not concretions
 
-// NOT good - depends on concrete class
-// export class BadPaymentService {
-//   private processor = new StripeProcessor();
-// }
-
-// GOOD - depends on abstraction
+/**
+ * Good Payment Service
+ * Depends on abstraction (IPaymentGateway), not concrete implementation
+ * @class GoodPaymentService
+ */
 export class GoodPaymentService {
   private processor: IPaymentGateway;
 
@@ -220,7 +302,12 @@ export class GoodPaymentService {
   }
 }
 
-// Factory to inject dependencies
+/**
+ * Payment Service Factory
+ * Factory for creating payment services with dependency injection
+ * @class PaymentServiceFactory
+ * @static
+ */
 export class PaymentServiceFactory {
   static createService(gatewayType: string): GoodPaymentService {
     let gateway: IPaymentGateway;

@@ -6,16 +6,16 @@ import {
   PaymentMethodFactory,
   TransactionBuilder,
   PaymentProviderRegistry,
-} from "../creational";
+} from "../oop/patterns/creational";
 import {
   CreditCardStrategy,
   TransactionEventManager,
   TransactionLogger,
   EmailNotifier,
   FraudDetector,
-} from "../behavioral";
-import { PaymentValidator } from "../solid";
-import { PaymentMethodType, Currency, Provider } from "../models";
+} from "../oop/patterns/behavioral";
+import { PaymentValidator } from "../solid/solid";
+import { PaymentMethodType, Currency, Provider } from "../oop/models";
 
 interface TestResult {
   name: string;

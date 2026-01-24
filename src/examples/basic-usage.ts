@@ -4,7 +4,7 @@
  */
 
 import PaymentEngine from "../index";
-import { Currency, Provider } from "../models";
+import { Currency, Provider } from "../oop/models";
 
 async function main() {
   console.log("╔═══════════════════════════════════════════════════════╗");

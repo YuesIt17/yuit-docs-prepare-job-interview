@@ -13,7 +13,7 @@ import {
   ITransaction,
   ITransactionObserver,
   TransactionStatus,
-} from "./models";
+} from "../models";
 import { PaymentProviderRegistry } from "./creational";
 
 /**

@@ -17,7 +17,7 @@ import {
   Transaction,
   Currency,
   ITransaction,
-} from "./models";
+} from "../models";
 
 /**
  * Payment Method Factory

@@ -12,7 +12,7 @@ import {
   IProcessingResult,
   ITransaction,
   PaymentMethodType,
-} from "./models";
+} from "../models";
 import { IPaymentStrategy } from "./behavioral";
 
 /**
@@ -43,6 +43,12 @@ export abstract class PaymentProcessorDecorator implements IPaymentProcessor {
   }
 }
 
+/**
+ * Fee Decorator
+ * Adds transaction fee to payment processing
+ * @class FeeDecorator
+ * @extends PaymentProcessorDecorator
+ */
 export class FeeDecorator extends PaymentProcessorDecorator {
   private feePercentage: number;
 
@@ -70,6 +76,12 @@ export class FeeDecorator extends PaymentProcessorDecorator {
   }
 }
 
+/**
+ * Tax Decorator
+ * Adds transaction tax to payment processing
+ * @class TaxDecorator
+ * @extends PaymentProcessorDecorator
+ */
 export class TaxDecorator extends PaymentProcessorDecorator {
   private taxRate: number;
 
@@ -95,6 +107,12 @@ export class TaxDecorator extends PaymentProcessorDecorator {
   }
 }
 
+/**
+ * Discount Decorator
+ * Applies discount to payment processing
+ * @class DiscountDecorator
+ * @extends PaymentProcessorDecorator
+ */
 export class DiscountDecorator extends PaymentProcessorDecorator {
   private discountPercentage: number;
 
@@ -128,6 +146,12 @@ export class DiscountDecorator extends PaymentProcessorDecorator {
   }
 }
 
+/**
+ * Fraud Check Decorator
+ * Flags high-value transactions for fraud review
+ * @class FraudCheckDecorator
+ * @extends PaymentProcessorDecorator
+ */
 export class FraudCheckDecorator extends PaymentProcessorDecorator {
   private riskThreshold = 5000;
 
@@ -144,10 +168,22 @@ export class FraudCheckDecorator extends PaymentProcessorDecorator {
 // Adapter Pattern - Normalize different provider APIs
 // Allows different payment providers to work uniformly
 
+/**
+ * Legacy Payment Provider Interface
+ * Contract for legacy payment systems
+ * @interface ILegacyPaymentProvider
+ */
 export interface ILegacyPaymentProvider {
   executePayment(details: any): any;
 }
 
+/**
+ * Legacy Stripe Adapter
+ * Adapter pattern implementation for legacy Stripe API
+ * Allows legacy systems to work with modern payment processing
+ * @class LegacyStripeAdapter
+ * @implements {IPaymentStrategy}
+ */
 export class LegacyStripeAdapter implements IPaymentStrategy {
   constructor(private legacyProvider: ILegacyPaymentProvider) {}
 
@@ -177,6 +213,13 @@ export class LegacyStripeAdapter implements IPaymentStrategy {
   }
 }
 
+/**
+ * Third Party Payment Adapter
+ * Adapter pattern implementation for third-party payment services
+ * Normalizes incompatible APIs to work with payment engine
+ * @class ThirdPartyPaymentAdapter
+ * @implements {IPaymentStrategy}
+ */
 export class ThirdPartyPaymentAdapter implements IPaymentStrategy {
   constructor(
     private thirdPartyService: {
@@ -218,6 +261,12 @@ export class ThirdPartyPaymentAdapter implements IPaymentStrategy {
 // Facade Pattern - Simplified interface for complex subsystem
 // Provides high-level API hiding complexity of payment processing
 
+/**
+ * Payment Processing Facade
+ * Facade pattern for simplified payment processing interface
+ * Hides complexity of decorators, validators, and observers
+ * @class PaymentProcessingFacade
+ */
 export class PaymentProcessingFacade {
   private eventManager: any;
   private transactionLogger: any;

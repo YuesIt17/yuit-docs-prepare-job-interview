@@ -9,22 +9,22 @@ import {
   Currency,
   TransactionStatus,
   ITransaction,
-} from "./models";
-import { TransactionBuilder, PaymentMethodFactory } from "./creational";
+} from "./oop/models";
+import { TransactionBuilder, PaymentMethodFactory } from "./oop/patterns/creational";
 import {
   CreditCardStrategy,
   TransactionEventManager,
   TransactionLogger as BehavioralLogger,
   EmailNotifier,
   FraudDetector,
-} from "./behavioral";
+} from "./oop/patterns/behavioral";
 import {
   FeeDecorator,
   TaxDecorator,
   DiscountDecorator,
   PaymentProcessingFacade,
-} from "./structural";
-import { PaymentValidator, TransactionLogger as SolidLogger } from "./solid";
+} from "./oop/patterns/structural";
+import { PaymentValidator, TransactionLogger as SolidLogger } from "./solid/solid";
 
 export class PaymentEngine {
   private eventManager: TransactionEventManager;
