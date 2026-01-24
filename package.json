@@ -1,0 +1,27 @@
+{
+  "name": "payment-processing-engine",
+  "version": "1.0.0",
+  "description": "Advanced Payment Processing System with Design Patterns & SOLID Principles",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/examples/basic-usage.js",
+    "test": "node dist/tests/test-runner.js",
+    "clean": "rimraf dist"
+  },
+  "keywords": [
+    "payment-processing",
+    "design-patterns",
+    "solid-principles",
+    "typescript",
+    "oop"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.0.10",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.js
+*.js.map
+*.d.ts
+.DS_Store
+.env
+.vscode/
+package-lock.json
+yarn.lock
